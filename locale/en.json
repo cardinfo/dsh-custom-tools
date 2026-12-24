@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Toolbar Capability Switches",
+    "description": "Toggle composer toolbar buttons, or collapse them into a single line.",
+    "detail": "docs/DETAIL.md"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "format": 1,
+  "title": { "en": "cardinfo DSH plugins", "zh": "cardinfo 的 DSH 插件" },
+  "plugins": [
+    {
+      "name": "dsh-custom-tools",
+      "title": { "en": "Toolbar capability switches", "zh": "工具栏能力开关" },
+      "description": "Hide toggled-off composer toolbar buttons and collapse the toolbar into a single line.",
+      "icon": "icon.svg",
+      "author": "cardinfo",
+      "homepage": "https://github.com/cardinfo/dsh-custom-tools#readme",
+      "repository": { "url": "https://github.com/cardinfo/dsh-custom-tools" },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "publishTimestamp": 1798102931,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/cardinfo/dsh-custom-tools",
+            "commit": "268b10e2e0393ef699016d7092d206c10c70472b"
+          },
+          "engines": { "dsh": "^0.3.0-rc.2" }
+        }
+      ]
+    }
+  ]
+}

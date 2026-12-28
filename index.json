@@ -5,7 +5,7 @@
     {
       "name": "dsh-custom-tools",
       "title": { "en": "Toolbar capability switches", "zh": "工具栏能力开关" },
-      "description": "Hide toggled-off composer toolbar buttons and collapse the toolbar into a single line.",
+      "description": "Hide toggled-off composer toolbar buttons.",
       "icon": "icon.svg",
       "author": "cardinfo",
       "homepage": "https://github.com/cardinfo/dsh-custom-tools#readme",

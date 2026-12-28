@@ -1,7 +1,7 @@
 {
   "name": "dsh-custom-tools",
   "version": "1.0.0",
-  "description": "Toolbar capability switches for DeepSeek Harness (DSH) Web UI: hide toggled-off composer buttons and collapse the toolbar into a single line.",
+  "description": "Toolbar capability switches for DeepSeek Harness (DSH) Web UI: hide toggled-off composer buttons.",
   "license": "MIT",
   "keywords": ["deepseek-harness", "dsh", "plugin", "bundle", "toolbar"],
   "engines": {

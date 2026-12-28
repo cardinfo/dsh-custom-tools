@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "工具栏能力开关",
-    "description": "勾选/取消勾选输入框工具栏按钮，一键精简为单行。",
+    "description": "勾选/取消勾选输入框工具栏按钮，按需精简工具栏。",
     "detail": "docs/DETAIL.md"
   }
 }

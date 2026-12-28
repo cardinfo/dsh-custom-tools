@@ -1,12 +1,12 @@
 # dsh-custom-tools · DSH 工具栏能力开关
 
-给 **DeepSeek Harness（DSH）Web 端**用的社区插件：把输入框工具栏上占位置的按钮变成可勾选的开关，取消勾选即隐藏，让工具栏从两行收拢为**一行**。
+给 **DeepSeek Harness（DSH）Web 端**用的社区插件：把输入框工具栏上占位置的按钮变成可勾选的开关，取消勾选即隐藏，可按需精简为**一行**。
 
 > 只控制按钮的显示/隐藏，**不改变任何能力本身**；纯前端实现，不联网、不读取账号凭据、不收集任何数据。
 
 ## 效果
 
-默认工具栏按钮多时会折成两行；开启本插件后点一下「一键精简」，即可只保留核心按钮与常用项，整齐排成一行。需要某个按钮时，回到插件设置页勾选即可恢复。
+默认工具栏按钮多时会折成两行；开启本插件后点一下「一键优化」，即可只保留常用项，整齐排成一行。需要某个按钮时，回到插件设置页勾选即可恢复。
 
 ## 功能
 
@@ -16,20 +16,22 @@
 | **自动发现** | 打开会话页时自动扫描工具栏，把其他插件新加的按钮也识别成开关 |
 | **自定义补充** | 自动识别不到时，手动填「名称 + CSS 选择器」添加，右侧 × 删除 |
 
-面板还提供三个快捷操作：**一键精简**（隐藏最占横向空间的 6 项）、**全部显示**（恢复所有按钮）、**重新扫描**（装了新插件后刷新识别结果）。
+面板还提供：**一键优化**（仅保留常用 5 项）、**全部显示**（恢复所有按钮）、**重新扫描**（装了新插件后刷新识别结果，或把已删除项移入「自动发现」以便恢复）。
+
+已知开关每行可点 **×** 删除，自动发现行可点 **添至已知** 升级；**删除插件时会自动同步删除该插件对应的功能开关**，避免残留。
 
 ### 已知开关对照表
 
 | 开关 | 对应按钮 |
 | --- | --- |
 | 访问模式 | 访问模式下拉 |
-| 自动继续 | 自动继续开关 + 模式下拉 |
 | Prompt 按钮 | Prompt 入口 |
 | CUWin | CUWin · 桌面与浏览器 |
 | 设计台 | 设计台 |
 | AI 控制电脑 | AI 控制电脑 |
 | 语音输入 | 语音输入按钮 + 设置箭头 |
 | 提示词增强 | 提示词增强 |
+| 发送/提交 | 发送消息按钮（可在「一键优化」中取消勾选） |
 
 「添加文件 / 选择模型 / 发送消息」为**核心按钮**，始终保留，不参与开关。
 
@@ -45,9 +47,10 @@
 
 ## 使用
 
-1. 点 **一键精简** → 工具栏立刻收拢为一行。
+1. 点 **一键优化** → 工具栏只保留常用 5 项，收拢为一行。
 2. 想恢复某个按钮 → 勾选对应开关；想全部恢复 → 点 **全部显示**。
 3. 装了新插件后多了新按钮 → 点 **重新扫描**；仍识别不到 → 在 **自定义补充** 里填名称与 CSS 选择器添加。
+4. 误删了某个开关 → 点 **重新扫描**，它会进入「自动发现」，再点 **添至已知** 即可恢复。
 
 勾选状态保存在浏览器 `localStorage`，**刷新、重开页面后依然生效**：
 
@@ -56,22 +59,26 @@
 | `dsh-custom-tools.visibility.v1` | 各开关的勾选状态 |
 | `dsh-custom-tools.custom.v1` | 自定义补充的按钮项 |
 | `dsh-custom-tools.auto.v1` | 自动发现的按钮项 |
+| `dsh-custom-tools.known.v1` | 已知开关的增删记录 |
+| `dsh-custom-tools.observed.v1` | 已识别开关项清单 |
 
 ## 兼容性与已知限制（重要）
 
 - 本项目是**非官方社区插件**，与 DeepSeek 官方无关。
-- 通过 DSH 内部的 `window.__ModuleLoader__` 加载，并注入 `@deepseek-ai/dsh-client-ui-plugin-manager`；部分按钮选择器依赖具体版本的 `aria-label` 与 CSS 类名（如 `iWlSmW_trigger`、`dshAcIconBtn` 等）。**DSH 升级后可能失效**，届时可在「自定义补充」里更新 CSS 选择器，或等待本项目适配。
+- 通过 DSH 内部的 `window.__ModuleLoader__` 加载，并注入 `@deepseek-ai/dsh-client-ui-plugin-manager`；部分按钮选择器依赖具体版本的 `aria-label` 与 CSS 类名（如 `iWlSmW_trigger`、`dvi-btn` 等）。**DSH 升级后可能失效**，届时可在「自定义补充」里更新 CSS 选择器，或等待本项目适配。
 - 自动发现依据按钮的 `aria-label` / `title` / 稳定 `data-*` 属性；若某按钮没有任何可识别文本或属性，无法自动发现，需要手动补充选择器。
 - 仅面向 DSH **Web 端**。
 
 ## 卸载
 
-在 DSH 插件管理中停用/删除本插件即可。若还想清空保存的开关状态，可在浏览器控制台执行：
+在 DSH 插件管理中停用/删除本插件即可，相关开关配置会自动清空。若需手动清理，可在浏览器控制台执行：
 
 ```js
 localStorage.removeItem('dsh-custom-tools.visibility.v1')
 localStorage.removeItem('dsh-custom-tools.custom.v1')
 localStorage.removeItem('dsh-custom-tools.auto.v1')
+localStorage.removeItem('dsh-custom-tools.known.v1')
+localStorage.removeItem('dsh-custom-tools.observed.v1')
 ```
 
 ## 文件结构
@@ -120,7 +127,7 @@ DSH 0.3.0-rc.2 **不内置官方市场**，也没有提交审核入口；「发�
         {
           "name": "dsh-custom-tools",
           "title": { "en": "Toolbar capability switches", "zh": "工具栏能力开关" },
-          "description": "Hide toggled-off composer toolbar buttons and collapse the toolbar into a single line.",
+          "description": "Hide toggled-off composer toolbar buttons.",
           "icon": "icon.svg",
           "author": "cardinfo",
           "homepage": "https://github.com/cardinfo/dsh-custom-tools#readme",

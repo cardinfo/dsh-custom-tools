@@ -23,6 +23,7 @@ window.__ModuleLoader__.load({
       { id: 'aiControl',     labelKey: 'cap.aiControl',     selectors: ['button[aria-label^="AI 控制电脑"]', 'button.dwmc-pill'] },
       { id: 'voiceInput',    labelKey: 'cap.voiceInput',    selectors: ['button[aria-label^="语音输入"]', 'button.dvi-btn', 'button.dvi-caret'] },
       { id: 'promptEnhance', labelKey: 'cap.promptEnhance', selectors: ['button[aria-label^="提示词增强"]', 'button.dsh-pe-btn'] },
+      { id: 'freeSearch',    labelKey: 'cap.freeSearch',    selectors: ['button.dshfs-csTrigger', 'button[aria-label^="搜索引擎"]'] },
       { id: 'submit',        labelKey: 'cap.submit',        selectors: ['button[data-dsh-claude-part="composer-primary"]', 'button.uV2eYG_primary'] },
     ]
     const OPTIMIZE_ON = ['accessMode', 'prompt', 'voiceInput', 'promptEnhance', 'submit']
@@ -31,7 +32,7 @@ window.__ModuleLoader__.load({
     const CORE_RE = /添加文件|选择模型|停止生成|发送消息|^发送$|生成中/
     const STATUS_RE = /轮|步|tok|缓存|上下文|任务|已用/
     // Non-capability chrome that must never become an auto-discovered toggle.
-    const IGNORE_RE = /Bot|执行|管理中心|收起为一行|搜索引擎|搜索设置|草稿|历史|会话/
+    const IGNORE_RE = /Bot|执行|管理中心|收起为一行|搜索设置|草稿|历史|会话/
 
     function readJSON(key, fallback) {
       try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback } catch (_) { return fallback }
@@ -307,6 +308,7 @@ window.__ModuleLoader__.load({
       { match: /design-studio|设计工作台/i,      caps: ['designStudio'] },
       { match: /computer-use-win|AI 控制电脑/i,  caps: ['aiControl'] },
       { match: /dsh-cua|cua/i,                   caps: ['cuwin'] },
+      { match: /dsh-free-search|搜索引擎/i,      caps: ['freeSearch'] },
     ]
     const ALL_KEYS = [STORAGE_KEY, CUSTOM_KEY, AUTO_KEY, OBSERVED_KEY, KNOWN_KEY]
     const tok = s => String(s || '').toLowerCase().replace(/^@/, '')
@@ -475,6 +477,7 @@ window.__ModuleLoader__.load({
       'cap.accessMode':'访问模式', 'cap.autoContinue':'自动继续', 'cap.prompt':'Prompt 按钮',
       'cap.cuwin':'CUWin', 'cap.designStudio':'设计台', 'cap.aiControl':'AI 控制电脑',
       'cap.voiceInput':'语音输入', 'cap.promptEnhance':'提示词增强',
+      'cap.freeSearch':'搜索引擎',
       'cap.submit':'发送/提交',
       'hint':'取消勾选即可隐藏对应按钮；点「一键优化」仅保留常用 5 项。',
       'grpKnown':'已知开关', 'grpAuto':'自动发现', 'grpCustom':'自定义补充',
@@ -490,6 +493,7 @@ window.__ModuleLoader__.load({
       'cap.accessMode':'Access mode', 'cap.autoContinue':'Auto continue', 'cap.prompt':'Prompt button',
       'cap.cuwin':'CUWin', 'cap.designStudio':'Design studio', 'cap.aiControl':'AI control',
       'cap.voiceInput':'Voice input', 'cap.promptEnhance':'Prompt enhance',
+      'cap.freeSearch':'Search engine',
       'cap.submit':'Send / submit',
       'hint':'Uncheck a capability to hide its button; "Optimize" keeps only 5 essentials.',
       'grpKnown':'Known', 'grpAuto':'Auto-discovered', 'grpCustom':'Custom',

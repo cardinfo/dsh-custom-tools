@@ -1,11 +1,11 @@
 {
   "name": "dsh-custom-tools",
-  "version": "1.0.1",
+  "version": "1.0.3",
   "description": "Toolbar capability switches for DeepSeek Harness (DSH) Web UI: hide toggled-off composer buttons.",
   "license": "MIT",
   "keywords": ["deepseek-harness", "dsh", "plugin", "bundle", "toolbar"],
   "engines": {
-    "dsh": "^0.3.0-rc.2"
+    "dsh": ">=0.3.0-rc.2 <0.5.0-0"
   },
   "type": "module",
   "exports": {

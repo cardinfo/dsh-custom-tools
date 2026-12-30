@@ -12,6 +12,16 @@
       "repository": { "url": "https://github.com/cardinfo/dsh-custom-tools" },
       "versions": [
         {
+          "version": "1.0.3",
+          "publishTimestamp": 1798663593,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/cardinfo/dsh-custom-tools",
+            "commit": "fe2bdbe302eb31f310c48538ac2eda9086e787d9"
+          },
+          "engines": { "dsh": ">=0.3.0-rc.2 <0.5.0-0" }
+        },
+        {
           "version": "1.0.1",
           "publishTimestamp": 1798461224,
           "source": {
